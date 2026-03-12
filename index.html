@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Info Recorder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-shape shape-one" aria-hidden="true"></div>
+  <div class="background-shape shape-two" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">Smart Intake Form</p>
+      <h1>Personal Information Recorder</h1>
+      <p class="subtitle">Capture and store personal profiles directly in your browser.</p>
+    </section>
+
+    <section class="card">
+      <form id="personForm" novalidate>
+        <div class="form-grid">
+          <label>
+            First Name
+            <input type="text" id="firstName" name="firstName"/>
+          </label>
+
+          <label>
+            Last Name
+            <input type="text" id="lastName" name="lastName"/>
+          </label>
+
+          <label>
+            Date of Birth
+            <input type="date" id="dob" name="dob" required />
+          </label>
+
+          <label>
+            Gender
+            <select id="gender" name="gender" required>
+              <option value="">Select</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Other">Other</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </label>
+
+          <label>
+            Email
+            <input type="email" id="email" name="email"/>
+          </label>
+
+          <label>
+            Phone Number
+            <input type="tel" id="phone" name="phone"/>
+          </label>
+
+          <label class="full-width">
+            Address
+            <input type="text" id="address" name="address"/>
+          </label>
+
+          <label class="full-width">
+            Notes
+            <textarea id="notes" name="notes" rows="3" placeholder="Optional additional details"></textarea>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="saveBtn">Save Information</button>
+          <button type="button" id="clearAllBtn" class="ghost">Clear All Records</button>
+        </div>
+
+        <p id="statusMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card records">
+      <div class="records-header">
+        <h2>Saved Profiles</h2>
+        <span id="recordCount">0 record(s)</span>
+      </div>
+      <div id="recordsList" class="records-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
